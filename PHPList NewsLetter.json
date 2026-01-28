@@ -1,0 +1,581 @@
+{
+  "name": "SendingNewsletter using HTTP node",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        96
+      ],
+      "id": "a5968084-17b2-4d58-82bd-14e6916e440a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "login"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -896,
+        96
+      ],
+      "id": "7c16515f-41e5-4367-8742-1cc6ce9d4fe8",
+      "name": "Login"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "=form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "campaignAdd"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            },
+            {
+              "name": "subject",
+              "value": "Monthly Newsletter"
+            },
+            {
+              "name": "fromfield",
+              "value": "admin@phplist.spacece.co.in"
+            },
+            {
+              "name": "replyto",
+              "value": "noreply@phplist.spacece.co.in"
+            },
+            {
+              "name": "message"
+            },
+            {
+              "name": "textmessage",
+              "value": "Monthly NewsLetter"
+            },
+            {
+              "name": "footer"
+            },
+            {
+              "name": "status",
+              "value": "draft"
+            },
+            {
+              "name": "sendformat",
+              "value": "HTML"
+            },
+            {
+              "name": "template",
+              "value": "3"
+            },
+            {
+              "name": "embargo"
+            },
+            {
+              "name": "rsstemplate"
+            },
+            {
+              "name": "owner"
+            },
+            {
+              "name": "htmlformatted",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        448,
+        96
+      ],
+      "id": "92e7d216-4bbe-4ba8-a87a-cb66d3061c52",
+      "name": "campaignAdd"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "listCampaignAdd"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            },
+            {
+              "name": "list_id",
+              "value": "2"
+            },
+            {
+              "name": "campaign_id",
+              "value": "={{ $json.data.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        672,
+        96
+      ],
+      "id": "26e8f198-8cee-43c1-a862-2b2eec77a709",
+      "name": "listCampaignAdd"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "campaignUpdate"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            },
+            {
+              "name": "id",
+              "value": "={{ $('campaignAdd').item.json.data.id }}"
+            },
+            {
+              "name": "subject",
+              "value": "={{ $('campaignAdd').item.json.data.subject }}"
+            },
+            {
+              "name": "fromfield",
+              "value": "={{ $('campaignAdd').item.json.data.fromfield }}"
+            },
+            {
+              "name": "replyto",
+              "value": "={{ $('campaignAdd').item.json.data.replyto }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('campaignAdd').item.json.data.message }}"
+            },
+            {
+              "name": "textmessage",
+              "value": "={{ $('campaignAdd').item.json.data.textmessage }}"
+            },
+            {
+              "name": "footer",
+              "value": "={{ $('campaignAdd').item.json.data.footer }}"
+            },
+            {
+              "name": "status",
+              "value": "submitted"
+            },
+            {
+              "name": "sendformat",
+              "value": "={{ $('campaignAdd').item.json.data.sendformat }}"
+            },
+            {
+              "name": "template",
+              "value": "={{ $('campaignAdd').item.json.data.template }}"
+            },
+            {
+              "name": "embargo",
+              "value": "={{ $('campaignAdd').item.json.data.embargo }}"
+            },
+            {
+              "name": "rsstemplate",
+              "value": "={{ $('campaignAdd').item.json.data.rsstemplate }}"
+            },
+            {
+              "name": "owner",
+              "value": "={{ $('campaignAdd').item.json.data.owner }}"
+            },
+            {
+              "name": "htmlformatted",
+              "value": "={{ $('campaignAdd').item.json.data.htmlformatted }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        96
+      ],
+      "id": "b342ca52-85ac-46ba-9527-623f289ac29b",
+      "name": "campaignUpdate"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        96
+      ],
+      "id": "197bf9bb-d0a7-40f8-bfe1-fca1d79e2a5d",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "listSubscribers"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            },
+            {
+              "name": "list_id",
+              "value": "2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -672,
+        96
+      ],
+      "id": "15d02d15-7e08-48ad-af3e-fc8e2daaf729",
+      "name": "listSubscribers"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "76bc6c49-f5de-4811-b60c-658ed64e0174",
+              "leftValue": "={{ $json.confirmed }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "377b7c25-6805-46dd-ac91-a045f73c1dd9",
+              "leftValue": "={{ $json.confirmed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "3b3ee6c4-d755-42f0-a8e4-2015445cc89a",
+              "leftValue": "={{ $json.htmlemail }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "4ab6c684-04a2-418e-b53d-0714bf851542",
+              "leftValue": "={{ $json.htmlemail }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -224,
+        96
+      ],
+      "id": "ecaaf835-b7da-48a5-b807-b090443358e1",
+      "name": "If Need Update"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "53aec282-a3c0-4818-b2d4-b27e6e02aa55",
+      "name": "Aggregate UpdatedSubscribers"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        224,
+        192
+      ],
+      "id": "b8303470-73bd-4c93-ab8f-c4c3ab451765",
+      "name": "Aggregate Subscriber"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://phplist.spacece.co.in/admin/?page=call&pi=restapi",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "cmd",
+              "value": "subscriberUpdate"
+            },
+            {
+              "name": "login",
+              "value": "admin"
+            },
+            {
+              "name": "password",
+              "value": "password"
+            },
+            {
+              "name": "id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "confirmed",
+              "value": "1"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "htmlemail",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fef21418-b5f2-46b6-aefe-13a52b795a69",
+      "name": "subscriberUpdate Confirmation"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Login",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login": {
+      "main": [
+        [
+          {
+            "node": "listSubscribers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "campaignAdd": {
+      "main": [
+        [
+          {
+            "node": "listCampaignAdd",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "listCampaignAdd": {
+      "main": [
+        [
+          {
+            "node": "campaignUpdate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "If Need Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "listSubscribers": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Need Update": {
+      "main": [
+        [
+          {
+            "node": "subscriberUpdate Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aggregate Subscriber",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate UpdatedSubscribers": {
+      "main": [
+        [
+          {
+            "node": "campaignAdd",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Subscriber": {
+      "main": [
+        [
+          {
+            "node": "campaignAdd",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "subscriberUpdate Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Aggregate UpdatedSubscribers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "b4bb6791-7d54-410f-a9d2-620749102919",
+  "meta": {
+    "instanceId": "da658be59d2ab9b9ef8d9c0678ea44887146bfd240ccba32b51b060e11e7a1c5"
+  },
+  "id": "oz8PK1UcWdG_gVYrpqt0M",
+  "tags": []
+}
