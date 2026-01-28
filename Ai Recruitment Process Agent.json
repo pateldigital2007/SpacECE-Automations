@@ -1,0 +1,1330 @@
+{
+  "name": "Ai Recruitment Process Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Candidate Form",
+        "formDescription": "Please ,fill the required fields , and we'll get in touch with you soon !",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Full name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "CV",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Role",
+              "fieldType": "dropdown",
+              "defaultValue": "Select Role",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "PHP Developer"
+                  },
+                  {
+                    "option": "Business Analyst"
+                  },
+                  {
+                    "option": "Python & Data Science"
+                  },
+                  {
+                    "option": "Android Development"
+                  },
+                  {
+                    "option": "QA Team"
+                  },
+                  {
+                    "option": "Graphics Design"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "HR Interns"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mobile No.",
+              "placeholder": "Mobile no.",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "customCss": ":root {\n\t--font-family: 'Open Sans', sans-serif;\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 12px;\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 12px;\n\t--font-size-input: 14px;\n\t--font-size-header: 20px;\n\t--font-size-paragraph: 14px;\n\t--font-size-link: 12px;\n\t--font-size-error: 12px;\n\t--font-size-html-h1: 28px;\n\t--font-size-html-h2: 20px;\n\t--font-size-html-h3: 16px;\n\t--font-size-html-h4: 14px;\n\t--font-size-html-h5: 12px;\n\t--font-size-html-h6: 10px;\n\t--font-size-subheader: 14px;\n\n\t/* Colors */\n\t--color-background: #fbfcfe;\n\t--color-test-notice-text: #e6a23d;\n\t--color-test-notice-bg: #fefaf6;\n\t--color-test-notice-border: #f6dcb7;\n\t--color-card-bg: #ffffff;\n\t--color-card-border: #dbdfe7;\n\t--color-card-shadow: rgba(99, 77, 255, 0.06);\n\t--color-link: #7e8186;\n\t--color-header: #525356;\n\t--color-label: #555555;\n\t--color-input-border: #dbdfe7;\n\t--color-input-text: #71747A;\n\t--color-focus-border: rgb(90, 76, 194);\n\t--color-submit-btn-bg: #0000FF; /* Changed to blue */\n\t--color-submit-btn-text: #ffffff;\n\t--color-error: #ea1f30;\n\t--color-required: #ff6d5a;\n\t--color-clear-button-bg: #7e8186;\n\t--color-html-text: #555;\n\t--color-html-link: #ff6d5a;\n\t--color-header-subtext: #7e8186;\n\n\t/* Border Radii */\n\t--border-radius-card: 8px;\n\t--border-radius-input: 6px;\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: 8px;\n\n\t/* Spacing */\n\t--padding-container-top: 24px;\n\t--padding-card: 24px;\n\t--padding-test-notice-vertical: 12px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 16px;\n\t--padding-form-input: 12px;\n\t--card-padding: 24px;\n\t--card-margin-bottom: 16px;\n\n\t/* Dimensions */\n\t--container-width: 448px;\n\t--submit-btn-height: 48px;\n\t--checkbox-size: 18px;\n\n\t/* Others */\n\t--box-shadow-card: 0px 4px 16px 0px var(--color-card-shadow);\n\t--opacity-placeholder: 0.5;\n}\n"
+        }
+      },
+      "id": "ce5276fc-f34b-408a-8175-53db6c75dbb0",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        1856,
+        768
+      ],
+      "webhookId": "e9e87ca6-8b47-4a18-9352-b5ab9ab21b6b",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "=CV",
+        "options": {}
+      },
+      "id": "303ccb25-42f7-4d5f-b08b-5c432639ed70",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        2144,
+        688
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "Educational qualification",
+              "description": "Summary of your academic career. Focus on your high school and university studies. Summarize in 100 words maximum and also include your grade if applicable.",
+              "required": true
+            },
+            {
+              "name": "Job History",
+              "description": "Work history summary. Focus on your most recent work experiences. Summarize in 100 words maximum",
+              "required": true
+            },
+            {
+              "name": "Skills",
+              "description": "Extract the candidate’s technical skills. What software and frameworks they are proficient in. Make a bulleted list.",
+              "required": true
+            }
+          ]
+        },
+        "options": {
+          "systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."
+        }
+      },
+      "id": "99236fe6-a734-4d93-b4c3-62d8dea1d117",
+      "name": "Qualifications",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        2400,
+        688
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {
+          "summarizationMethodAndPrompts": {
+            "values": {
+              "combineMapPrompt": "=Write a concise summary of the following:\n\nCity: {{ $json.output.city }}\nBirthdate: {{ $json.output.birthdate }}\nEducational qualification: {{ $json.output[\"Educational qualification\"] }}\nJob History: {{ $json.output[\"Job History\"] }}\nSkills: {{ $json.output.Skills }}\n\nUse 100 words or less. Be concise and conversational.",
+              "prompt": "=Write a concise summary of the following:\n\nCity: {{ $json.output.city }}\nBirthdate: {{ $json.output.birthdate }}\nEducational qualification: {{ $json.output[\"Educational qualification\"] }}\nJob History: {{ $json.output[\"Job History\"] }}\nSkills: {{ $json.output.Skills }}\n\nUse 100 words or less. Be concise and conversational."
+            }
+          }
+        }
+      },
+      "id": "d8f6310b-9329-47e3-b6ef-c59eedc90907",
+      "name": "Summarization Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainSummarization",
+      "position": [
+        2976,
+        656
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "5f5d9e61-0663-4497-ad5d-19ed943c9438",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2784,
+        576
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"vote\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n\t\t\"consideration\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}"
+      },
+      "id": "ac826050-efef-48c2-af02-3597d383c9d3",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        3600,
+        1008
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Profilo ricercato:\n{{ $node[\"Merge2\"].json[\"Profile Wanted\"] }}\n\nCandidato:\n{{ $node[\"Summarization Chain\"].json[\"response\"][\"text\"] }}\n\n\nCandidato:\n{{ $node[\"Summarization Chain\"].json[\"response\"][\"text\"] }}\n",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an HR expert and need to assess if the candidate aligns with the profile the company is looking for. You must give a score from 1 to 10, where 1 means the candidate is not at all aligned with the requirements, while 10 means they are the ideal candidate because they perfectly match the desired profile. Additionally, in the \"consideration\" field, explain why you gave that score"
+            }
+          ]
+        }
+      },
+      "id": "094af77a-a276-4a12-8c51-b38662aeff86",
+      "name": "HR Expert",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        3520,
+        784
+      ],
+      "typeVersion": 1.5
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"telephone\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"city\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n      \"birthdate\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}",
+        "options": {
+          "systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may omit the attribute's value."
+        }
+      },
+      "id": "fbe70778-7513-46c2-9685-a1442797a618",
+      "name": "Personal Data",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        2368,
+        432
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "CV",
+        "name": "=cv-{{ $json.CV[0].filename }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1iNoh_YtsRJNmjhUPJQzNl13gT4oHANFu",
+          "mode": "list",
+          "cachedResultName": "Colab Notebooks",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1iNoh_YtsRJNmjhUPJQzNl13gT4oHANFu"
+        },
+        "options": {}
+      },
+      "id": "05ef3cf5-0364-4ef1-8963-d6c40892f6e9",
+      "name": "Upload CV",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2144,
+        496
+      ],
+      "typeVersion": 3,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CN2wE70CP6W1eCCE",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "id": "3273c7c9-24b2-4aa1-8f45-f25918fd3068",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        2880,
+        1008
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "neSKdDc8CCB0T2IU",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs",
+          "mode": "list",
+          "cachedResultName": "Resume sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job Role": "={{ $json['Job Role'] }}",
+            "UID": "={{ $json.Email }}"
+          },
+          "matchingColumns": [
+            "Job Role"
+          ],
+          "schema": [
+            {
+              "id": "UID",
+              "displayName": "UID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Role",
+              "displayName": "Job Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "aa5c949d-a0c2-4052-9eb6-b5e54d8e39d1",
+      "name": "job roles",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2992,
+        1152
+      ],
+      "typeVersion": 4.6,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eXoJqqruqxvOy2hH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": true
+        }
+      },
+      "id": "44b10ab5-5afe-45cb-9138-846721440c45",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3296,
+        784
+      ],
+      "typeVersion": 3.1
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Vpr8Z6G2oowG7NwClvMgmdr8RC6f8SnHMQ30iupPpw4",
+          "mode": "list",
+          "cachedResultName": "recommended candidates",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Vpr8Z6G2oowG7NwClvMgmdr8RC6f8SnHMQ30iupPpw4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DCROl-KxvbYKgN5porB7gcvvwhTkie7MckVxPMvE7lI/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "CITY": "={{ $('Merge').item.json.output.city }}",
+            "DATA": "={{ $now.format('dd/LL/yyyy') }}",
+            "NAME": "={{ $('On form submission').item.json.Name }}",
+            "VOTE": "={{ $json.output.vote }}",
+            "EMAIL": "={{ $('On form submission').item.json.Email }}",
+            "PHONE": "={{ $('On form submission').item.json['Mobile No.'] }}",
+            "SKILLS": "={{ $('Merge').item.json.output.Skills }}",
+            "SUMMARIZE": "={{ $('Summarization Chain').item.json.response.text }}",
+            "EDUCATIONAL": "={{ $('Merge').item.json.output[\"Educational qualification\"] }}",
+            "JOB HISTORY": "={{ $('Merge').item.json.output[\"Job History\"] }}",
+            "CONSIDERATION": "={{ $json.output.consideration }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "DATA",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "DATA",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NAME",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "NAME",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PHONE",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "PHONE",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CITY",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "CITY",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "EMAIL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Birthdate",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Birthdate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EDUCATIONAL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "EDUCATIONAL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "JOB HISTORY",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "JOB HISTORY",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SKILLS",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "SKILLS",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "SUMMARIZE",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "SUMMARIZE",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "VOTE",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "VOTE",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CONSIDERATION",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "CONSIDERATION",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "aa99af76-1d57-45bd-b95c-5f373e3ece52",
+      "name": "Summary of Resume",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3872,
+        784
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eXoJqqruqxvOy2hH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "pateldigital2007@gmail.com",
+        "subject": "New Job Application",
+        "message": "=Dear HR,\n\nHere are new Job Application:\n\nName : {{ $('On form submission').item.json.Name }}\nJob Role : {{ $('On form submission').item.json['Job Role'] }}\nMo : {{ $('On form submission').item.json['Mobile No.'] }}\nEmail : {{ $('On form submission').item.json.Email }}\n\nYou can see summary and other detail from this sheet:\nhttps://docs.google.com/spreadsheets/d/1Vpr8Z6G2oowG7NwClvMgmdr8RC6f8SnHMQ30iupPpw4/edit?usp=sharing\n\nPlease confirm to shedule interview.\n\nThanks and Regards,\nSpacCEC Indian Foundation.",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4096,
+        784
+      ],
+      "id": "0d74b7e8-23b7-4b27-a349-d9a7cafde578",
+      "name": "Send mail to HR for confirmation",
+      "webhookId": "43813492-61db-45da-95ef-032612f96c42",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "Book Your appointment for Interview",
+        "emailType": "text",
+        "message": "=Dear {{ $('On form submission').item.json.Name }},\n\nWe Received Your Application successfully.\nIt's time to Shedule your interinterview.\n\nBook your appoappointment from this link given belbelow.\nhttps://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3GbrmSc4bloVF4lBXZzbhNnV2gcXwxnntwu1yH_oKvwG-8x3kJFYLQn-_zBhZ1l31V7fAodOrP?gv=true\n\nThanks and Regards,\nSpacCEC Indian Foundation.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4544,
+        688
+      ],
+      "id": "2399e4ba-b11b-491a-9777-a5f1b62b3e2e",
+      "name": "Send mail to candidate to book interview appointment",
+      "webhookId": "48bb3d68-7632-4772-8614-41935a971dea",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "pateldigital2007@gmail.com",
+        "subject": "Successfully Interview Scheduled",
+        "message": "=Dear HR,\n\nInterview scheduled of this candidate:\n\nCandidate: {{ $('Edit Fields').item.json.CandidateName }}\nJob Role: {{ $('Edit Fields').item.json.JobRole }}\nDate: {{ $('Edit Fields').item.json.MeetDate }}\nTime: {{ $('Edit Fields').item.json.MeetTime }}\nEmail: {{ $('Edit Fields').item.json.CandidateMail }}\n\nMeeting Link:\n{{ $('Edit Fields').item.json.MeetingLink }}\n\nThanks and Regards,\nSpacCEC Indian Foundation.",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3040,
+        1328
+      ],
+      "id": "f0d8791d-7407-460d-bde0-938b7cea96a1",
+      "name": "Send mail to HR regarding appointment",
+      "webhookId": "bb6656d8-9826-4f35-b7e1-2e5646234b9f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.CandidateMail }}",
+        "subject": "Interview Schedule successfully",
+        "message": "=Dear {{ $json.CandidateName }},\n\nWe are pleased to inform you that your interview has been scheduled.\n\nInterview Details:\n• Candidate Name: {{ $json.CandidateName }}\n• Jobe Role: {{ $json.JobRole }}\n• Date: {{ $json.MeetDate }}\n• Time: {{ $json.MeetTime }}\n• Email: {{ $json.CandidateMail }}\n\nMeeting Link:\n{{ $json.MeetingLink }}\n\nBest regards,  \nSpacECE Indian Foundation",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2816,
+        1328
+      ],
+      "id": "1fe80f2f-457c-4c4e-8a5d-0b8b8b0f2720",
+      "name": "Send mail to Candidate regarding appointment",
+      "webhookId": "23a82af5-5e4a-482d-b33c-7e29cad06fa5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "html_content": "={{ $json.html }}"
+      },
+      "type": "n8n-nodes-htmlcsstopdf.htmlcsstopdf",
+      "typeVersion": 1,
+      "position": [
+        4160,
+        1232
+      ],
+      "id": "8ecc61b4-408f-450f-9557-dd7327571507",
+      "name": "Convert HTML to PDF",
+      "credentials": {
+        "htmlcsstopdfApi": {
+          "id": "SYi5Ag3W8DOkmKLg",
+          "name": "HTML to PDF account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Appointment Booked').item.json.attendees[0].email }}",
+        "subject": "You are selected successfully",
+        "message": "=Dear {{ $('Edit Fields').item.json.CandidateName }},\n\nCongratulation...🎉🎉\n\n  You are selected as {{ $('Edit Fields').item.json.JobRole }}\nin our SpacECE Indian Foundation. Your Offer Letter sent on your email {{ $('Edit Fields').item.json.CandidateMail }}. You can check your mail for your offer Letter download.\n\nBest Regards,\nSpacECE Indian Foundation.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        4384,
+        1232
+      ],
+      "id": "4152bcca-078e-48c4-9b56-15eeceee7410",
+      "name": "Send offer letter",
+      "webhookId": "cec79f4d-d9e3-443f-b517-8847a0ea95c3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"CandidateName\": \"{{ $('Appointment Booked').item.json.summary.match(/\\(([^)]+)\\)/)?.[1] || 'Candidate' }}\",\n  \"CandidateMail\": \"{{ $('Appointment Booked').item.json.description\n  .replace(/<[^>]*>/g, '')\n  .match(/[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}/)?.[0]\n  || 'not-provided@email.com' }}\"\n  \"MeetingLink\": \"{{ $json.conferenceData.entryPoints[0].uri }}\"\n  \"MeetDate\": \"{{ new Date($('Appointment Booked').item.json.start.dateTime).toLocaleDateString('en-IN') }}\",\n  \"MeetTime\": \"{{ new Date($('Appointment Booked').item.json.start.dateTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) }}\"\n  \"JobRole\": \"{{ $json['Job Role'] }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2592,
+        1328
+      ],
+      "id": "a90b886a-a839-4566-a873-ffe839908f4f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "value": "jeelp.21102007@gmail.com",
+          "mode": "list",
+          "cachedResultName": "jeelp.21102007@gmail.com"
+        },
+        "triggerOn": "eventCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        1328
+      ],
+      "id": "df3c72fd-1605-4ef3-89ab-4393410283e9",
+      "name": "Appointment Booked",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "J7mWmUkwi7mnLWlk",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "jeelp.21102007@gmail.com",
+          "mode": "list",
+          "cachedResultName": "jeelp.21102007@gmail.com"
+        },
+        "start": "={{ $('Appointment Booked').item.json.start.dateTime }}",
+        "end": "={{ $('Appointment Booked').item.json.end.dateTime }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ $('Appointment Booked').item.json.attendees[0].email }}"
+          ],
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          },
+          "sendUpdates": "all"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        2144,
+        1328
+      ],
+      "id": "e53ed45f-1790-4c70-91c1-9e2e7d7fdc84",
+      "name": "Create G Meet",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "J7mWmUkwi7mnLWlk",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs",
+          "mode": "list",
+          "cachedResultName": "Resume sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jnI2AO0UM1XCZViMgAXK9ecfq25NY7k-PTXSJCCVnFs/edit#gid=0"
+        },
+        "combineFilters": "OR",
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2368,
+        1328
+      ],
+      "id": "a6a1326e-7679-4dca-9057-10c135b3b0b1",
+      "name": "Get Job Role",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eXoJqqruqxvOy2hH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json.CandidateMail }}",
+        "subject": "Interview Decision ",
+        "emailType": "text",
+        "message": "=Dear {{ $('Edit Fields').item.json.CandidateName }},\n\nThank you for taking the time to interview with us for the position of {{ $('Edit Fields').item.json.JobRole }}. We appreciate your interest in joining SpacECE Indian Foundation and the effort you put into the interview process.\n\nAfter careful consideration, we regret to inform you that we will not be moving forward with your application at this time. While your skills and experience are commendable, we have decided to proceed with another candidate whose profile more closely aligns with our current requirements.\n\nWe truly appreciate your interest in SpacECE Indian Foundation and encourage you to apply for future opportunities that match your skills and experience.\n\nWe wish you the very best in your job search and future endeavors.\n\nWarm regards,\nSpacECE Indian Foundation\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3936,
+        1424
+      ],
+      "id": "57063665-025e-4c7a-8978-8747dc7a7dcc",
+      "name": "Decline Mail",
+      "webhookId": "499f5409-4761-4916-8610-5cb0dd9783f6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0ce6c94e-9484-484e-9bf0-2323b7672015",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3712,
+        1328
+      ],
+      "id": "e0f7f4f2-3e57-460a-930d-d10081eae0ce",
+      "name": "Candidate Approved or Not"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "fc2e2b15-5087-4cc2-a589-6ca9b9523445",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b4b9845e-0ef8-4cbf-92cd-85f8ef695811",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "false",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4320,
+        784
+      ],
+      "id": "9acc57e6-f878-42ea-8220-34225c47856f",
+      "name": "Resume Approved or Not"
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Offer Letter - SpaceECE</title>\n    <style>\n        body {\n            font-family: \"Times New Roman\", serif;\n            background: #f5f5f5;\n        }\n        .letter {\n            width: 800px;\n            margin: 40px auto;\n            background: #ffffff;\n            padding: 50px;\n            color: #000;\n        }\n        .header {\n            text-align: center;\n            font-size: 32px;\n            font-weight: bold;\n        }\n        .header span {\n            color: #f4b400;\n        }\n        .sub-header {\n            text-align: center;\n            font-size: 26px;\n            margin-bottom: 40px;\n        }\n        .row {\n            display: flex;\n            justify-content: space-between;\n            margin-bottom: 30px;\n            font-size: 18px;\n        }\n        p {\n            font-size: 18px;\n            line-height: 1.7;\n            margin-bottom: 20px;\n        }\n        .bold {\n            font-weight: bold;\n        }\n        .signature {\n            margin-top: 60px;\n        }\n        .sign-img {\n            height: 50px;\n        }\n    </style>\n</head>\n<body>\n\n<div class=\"letter\">\n\n    <div class=\"header\">\n        SPAC<span>ECE</span>\n    </div>\n    <div class=\"sub-header\">\n        OFFER LETTER\n    </div>\n\n    <div class=\"row\">\n        <div>\n            <span class=\"bold\">Congratulations!</span><br><br>\n            <span class=\"bold\">Name:</span> {{ $('Edit Fields').item.json.CandidateName }}\n        </div>\n        <div>\n            <span class=\"bold\">Date:</span> {{ $('Edit Fields').item.json.MeetDate }}\n        </div>\n    </div>\n\n    <p>\n        We are pleased to inform you that you have been selected as the\n        <span class=\"bold\">{{ $('Edit Fields').item.json.JobRole }}</span> for <span class=\"bold\">SpaceECE</span>.\n        Your tenure will start from <span class=\"bold\">{{ $('Edit Fields').item.json.MeetDate }}</span>.\n    </p>\n\n    <p>\n        Your engagement will include training/orientation and will be focused\n        primarily on learning and developing new skills and also gaining\n        practical implementation in your domain.\n    </p>\n\n    <p>\n        <span class=\"bold\">Location –</span> SpaceECE Research Lab, Dhayari, Pune.\n    </p>\n\n    <p>\n        We look forward to your joining the team and wish you a long and\n        fulfilling career with the organisation.\n    </p>\n\n    <div class=\"signature\">\n        <p>Sincerely,</p>\n\n        <!-- CEO Signature Image -->\n        <img src=\"ceo-signature.png\" alt=\"CEO Signature\" class=\"sign-img\">\n\n        <p class=\"bold\">Sachin Mohite</p>\n        <p>\n            Chief Executive Officer (CEO),<br>\n            SpaceECE\n        </p>\n    </div>\n\n</div>\n\n</body>\n</html>"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        3936,
+        1232
+      ],
+      "id": "10d417bd-0310-4f83-9341-12271e6c7e86",
+      "name": "Offer Letter HTML Formate"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "pateldigital2007@gmail.com",
+        "subject": "Approval required",
+        "message": "=Dear HR,\n\n  You have taken interview of {{ $('Edit Fields').item.json.CandidateName }} on {{ $('Edit Fields').item.json.MeetDate }} at {{ $('Edit Fields').item.json.MeetTime }} for Job Role \"{{ $('Edit Fields').item.json.JobRole }}\". please select your decision of that candidate.\n\nclick Approve or Decline.\n\nBest Regaurds,\nSpacECE Indian Foundation.",
+        "responseType": "=approval",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3488,
+        1328
+      ],
+      "id": "1d3b1a1b-47e2-4f62-af72-2f68f6a88e15",
+      "name": "Get Interview Decision",
+      "webhookId": "9170287a-c12a-4bcf-9c97-7c848d7b9740",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zHExDgnfOcZSf139",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $('Create G Meet').item.json.end.dateTime }}"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3264,
+        1328
+      ],
+      "id": "8a0b864d-382b-4cf3-9dbe-194516b7901c",
+      "name": "Wait Until Interview End",
+      "webhookId": "86f27c8f-6061-4daa-b1b8-73894dcd516b"
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Name": "Jeel Patel",
+          "Email": "jeelp.21102007@gmail.com",
+          "CV": [
+            {
+              "filename": "Jeel Patel Prof-Resume.pdf",
+              "mimetype": "application/pdf",
+              "size": 165468
+            }
+          ],
+          "Job Role": "Python & Data Science",
+          "Mobile No.": "9328055810",
+          "submittedAt": "2026-01-27T19:16:14.374+05:30",
+          "formMode": "production"
+        },
+        "binary": {
+          "CV": {
+            "mimeType": "application/pdf",
+            "fileType": "pdf",
+            "fileExtension": "pdf",
+            "data": "filesystem-v2",
+            "fileName": "Jeel Patel Prof-Resume.pdf",
+            "id": "filesystem-v2:workflows/vhmffmO990evMGraQt60L/executions/temp/binary_data/3393f5ea-e9cd-40c5-8bb7-0a734304aa24",
+            "fileSize": "165 kB"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Summarization Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "HR Expert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HR Expert": {
+      "main": [
+        [
+          {
+            "node": "Summary of Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "job roles": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Personal Data": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualifications": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Qualifications",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Personal Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "job roles",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload CV",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarization Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarization Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Qualifications",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Personal Data",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "HR Expert",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "HR Expert",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summary of Resume": {
+      "main": [
+        [
+          {
+            "node": "Send mail to HR for confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send mail to HR for confirmation": {
+      "main": [
+        [
+          {
+            "node": "Resume Approved or Not",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send mail to candidate to book interview appointment": {
+      "main": [
+        []
+      ]
+    },
+    "Send mail to HR regarding appointment": {
+      "main": [
+        [
+          {
+            "node": "Wait Until Interview End",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send mail to Candidate regarding appointment": {
+      "main": [
+        [
+          {
+            "node": "Send mail to HR regarding appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert HTML to PDF": {
+      "main": [
+        [
+          {
+            "node": "Send offer letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send mail to Candidate regarding appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appointment Booked": {
+      "main": [
+        [
+          {
+            "node": "Create G Meet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create G Meet": {
+      "main": [
+        [
+          {
+            "node": "Get Job Role",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Job Role": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate Approved or Not": {
+      "main": [
+        [
+          {
+            "node": "Offer Letter HTML Formate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Decline Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Approved or Not": {
+      "main": [
+        [
+          {
+            "node": "Send mail to candidate to book interview appointment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offer Letter HTML Formate": {
+      "main": [
+        [
+          {
+            "node": "Convert HTML to PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Interview Decision": {
+      "main": [
+        [
+          {
+            "node": "Candidate Approved or Not",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Until Interview End": {
+      "main": [
+        [
+          {
+            "node": "Get Interview Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "677dd395-5445-49a7-9ec5-106fc9a6474d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "da658be59d2ab9b9ef8d9c0678ea44887146bfd240ccba32b51b060e11e7a1c5"
+  },
+  "id": "vhmffmO990evMGraQt60L",
+  "tags": []
+}
