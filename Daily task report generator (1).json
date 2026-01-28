@@ -1,0 +1,204 @@
+{
+  "name": "Daily task report generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8b613a10-aa1f-47d1-b03d-ffdd6e4a9d81",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1P2HNBvfO7gCAlDzW3k3VkeWjmRLrD6lCaEVNb-Onc1w/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Daily_Report",
+          "mode": "name"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "94ca7484-cae8-41a8-836a-fe2e38017dac",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KawYpskLSEKIGL9O",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an automated reporting assistant.\n\nUsing the following daily work log data, generate a clear, professional Daily Activity Report.\n\nInstructions:\n- Do NOT ask any questions\n- Do NOT request more information\n- Generate the final report directly\n- Use headings and bullet points\n- Include:\n  - Date\n  - Employee Name\n  - Total activities\n  - Completed tasks\n  - Pending tasks\n  - Total hours spent\n  - Key highlights\n  - Overall productivity summary\n\nHere is the data:\n{{ JSON.stringify($json.data, null, 2) }}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "a322a9c4-7ba6-41d3-b644-0f80922639fb",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "YkFKvrRXYKbW2Cxp",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Daily Activity Report</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      line-height: 1.6;\n      padding: 30px;\n    }\n    h1 {\n      text-align: center;\n      color: #333;\n    }\n    pre {\n      white-space: pre-wrap;\n      font-size: 14px;\n    }\n    footer {\n      margin-top: 40px;\n      font-size: 12px;\n      color: #777;\n      text-align: center;\n    }\n  </style>\n</head>\n<body>\n\n<h1>Daily Activity Report</h1>\n\n<pre>\n{{$json.output[0].content[0].text}}\n\n\n\n</pre>\n\n<footer>\nGenerated automatically using n8n Automation\n</footer>\n\n</body>\n</html>\n"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        992,
+        0
+      ],
+      "id": "f63e8e17-cac7-46b0-9d96-1681afb820bf",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "sendTo": "tarakkankanala2703@gmail.com",
+        "subject": "=Daily Activity Report - {{$now.format(\"DD MMM YYYY\")}}\n",
+        "message": "={{$json.html}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "df751a65-1b79-414a-928e-6fe4ffdb5c70",
+      "name": "Send a message",
+      "webhookId": "09112856-d9d8-4e64-ba9e-09751419da3b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0BlgMHT6F0MGWnDU",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        432,
+        0
+      ],
+      "id": "e8cf7a4e-948c-4542-a5b3-2e3e48b4a3c0",
+      "name": "Aggregate"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "b2ba52fd-d15c-4979-8458-6ecce8a9c1e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9df58540c97bdcca966b5b1f44a0109dc1791b8ed253355ee2a4cfecfac03cb8"
+  },
+  "id": "zh9P2ZLGiKcTp43R",
+  "tags": []
+}

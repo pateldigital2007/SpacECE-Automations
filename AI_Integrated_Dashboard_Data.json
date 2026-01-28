@@ -1,0 +1,932 @@
+{
+  "name": "My workflow 9",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1CSzs5pE_cGd8gVKWCWbamC-IA1AzK3vVmePvS49MASg/edit?gid=209950053#gid=209950053",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 209950053,
+          "mode": "list",
+          "cachedResultName": "Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CSzs5pE_cGd8gVKWCWbamC-IA1AzK3vVmePvS49MASg/edit#gid=209950053"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -240
+      ],
+      "id": "6e25471d-4702-4abe-b45f-13511893f9ff",
+      "name": "Google Sheets Trigger",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "sGIqIEb9RdnDkkLh",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are a professional school reporting assistant.\n\nConvert the following short teacher inputs into clear, meaningful, professional school-report style sentences.\n\nReturn ONLY valid JSON. No explanation. No markdown.\n\nOutput format:\n\n{\n  \"fln_summary\": \"\",\n  \"remedial_summary\": \"\",\n  \"library_activity_summary\": \"\",\n  \"challenge_summary\": \"\",\n  \"book_summary\": \"\",\n  \"library_topic_summary\": \"\",\n  \"discussion_summary\": \"\"\n}\n\nInputs:\n\nFLN Topic Today: {{$json[\"What was taught today in FLN ? ( Write 'No' if you do not teach. )\"]}}\nRemedial Topic Today: {{ $json['Briefly write what topic was taught today in Remedial Class? '] }}\nLibrary Activity: {{$json[\"Which activity was conducted in Library ?\"]}}\nChallenges: {{$json[\"Any challenge faced today?\"]}}\nBook Name: {{ $json['What was the Book Name you conducted storytelling? '] }}\nLibrary Topic: {{ $json['What Was Taught / Discussed Today in Library Session?  '] }}\nDiscussion Points: {{ $json['  Key Discussion Points Covered in Library Session'] }}\n"
+            }
+          ]
+        },
+        "simplify": "={{ true }}",
+        "jsonOutput": "={{ true }}",
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        288,
+        -256
+      ],
+      "id": "a4ca281a-f794-4217-8600-9925fba177a3",
+      "name": "Message a model",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "VrAwIxkRwanLZsit",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "76f2c90a-10ed-47e3-b513-16fbabc506e2",
+              "name": "=n8n Translation of K",
+              "value": "={{$json.fln_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "ffc7f087-64b1-413b-9ac2-c06012b05f53",
+              "name": "=n8n Translation of R",
+              "value": "={{$json.remedial_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "488f6128-35d0-4f41-a133-37135875e2e4",
+              "name": "=n8n Translation of AF",
+              "value": "={{$json.library_activity_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "ae0febb2-62c7-4fbd-b68b-babd682c53c2",
+              "name": "=n8n Translation of AB",
+              "value": "={{$json.challenge_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "32de6cc0-b745-4d9c-891e-9757d1fb7301",
+              "name": "=n8n Translation of AG",
+              "value": "={{$json.book_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "d44e5aca-bcea-4e00-8800-b299520fcf98",
+              "name": "=n8n Translation of AL",
+              "value": "={{$json.library_topic_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "f51999f4-364c-4a01-aa18-989f1bfdcc3b",
+              "name": "=n8n Translation of AN",
+              "value": "={{$json.discussion_summary}}",
+              "type": "string"
+            },
+            {
+              "id": "d0c26e5d-26b2-4b3c-9c03-741fc1e0e07d",
+              "name": "n8n_row_id",
+              "value": "={{ $('Code in JavaScript').item.json.n8n_row_id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        -240
+      ],
+      "id": "3727390c-94c0-40c7-9b46-001bf2ee4b3d",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1CSzs5pE_cGd8gVKWCWbamC-IA1AzK3vVmePvS49MASg/edit?gid=209950053#gid=209950053",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 209950053,
+          "mode": "list",
+          "cachedResultName": "Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CSzs5pE_cGd8gVKWCWbamC-IA1AzK3vVmePvS49MASg/edit#gid=209950053"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "n8n Translation of AF": "={{ $json['n8n Translation of AF'] }}",
+            "n8n Translation of AB": "={{ $json['n8n Translation of AB'] }}",
+            "n8n Translation of AG": "={{ $json['n8n Translation of AG'] }}",
+            "n8n Translation of AL": "={{ $json['n8n Translation of AL'] }}",
+            "n8n Translation of AN": "={{ $json['n8n Translation of AN'] }}",
+            "n8n_row_id": "={{ $json.n8n_row_id }}",
+            "n8n Translation of K": "={{ $json['n8n Translation of K'] }}",
+            "n8n Translation of R": "={{ $json['n8n Translation of R'] }}"
+          },
+          "matchingColumns": [
+            "n8n_row_id"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name of Facilitator",
+              "displayName": "Name of Facilitator",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Time you reached the class",
+              "displayName": "Time you reached the class",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Project Saksham Location ",
+              "displayName": "Project Saksham Location ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "List of Schools from Halol Block",
+              "displayName": "List of Schools from Halol Block",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "List of Schools from Maval Block",
+              "displayName": "List of Schools from Maval Block",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Number of Students Present Today in your FLN Class ( Write '0' if you do not teach. )",
+              "displayName": "Number of Students Present Today in your FLN Class ( Write '0' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ClassHeld",
+              "displayName": "ClassHeld",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "How much time did the FLN class take? ( Choose '0' if you do not teach. )",
+              "displayName": "How much time did the FLN class take? ( Choose '0' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What topic is going on this week in FLN ?  ( Write 'No' if you do not teach. )",
+              "displayName": "What topic is going on this week in FLN ?  ( Write 'No' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What was taught today in FLN ? ( Write 'No' if you do not teach. )",
+              "displayName": "What was taught today in FLN ? ( Write 'No' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What topic or subtopic are you planning to teach tomorrow?  ( Write 'No' if you do not teach. )",
+              "displayName": "What topic or subtopic are you planning to teach tomorrow?  ( Write 'No' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Add Photograph",
+              "displayName": "Add Photograph",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Number of Students Present Today in your Remedial Class  ( Write '0' if you do not teach. )",
+              "displayName": "Number of Students Present Today in your Remedial Class  ( Write '0' if you do not teach. )",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "How much time did the class take? Mention the reason properly if class was not conducted in the 4th option.",
+              "displayName": "How much time did the class take? Mention the reason properly if class was not conducted in the 4th option.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What subject you taught today?",
+              "displayName": "What subject you taught today?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What topic is going on this week in Remedial ? ",
+              "displayName": "What topic is going on this week in Remedial ? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Briefly write what topic was taught today in Remedial Class? ",
+              "displayName": "Briefly write what topic was taught today in Remedial Class? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Add Photograph",
+              "displayName": "Add Photograph",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What topic or subtopic are you planning to teach tomorrow? ",
+              "displayName": "What topic or subtopic are you planning to teach tomorrow? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Hours.",
+              "displayName": "Hours.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Minutes.",
+              "displayName": "Minutes.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DurationMinutes.",
+              "displayName": "DurationMinutes.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "School With Location.",
+              "displayName": "School With Location.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "School",
+              "displayName": "School",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "How did the class go today?",
+              "displayName": "How did the class go today?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What is your feeling today after the class?",
+              "displayName": "What is your feeling today after the class?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Any challenge faced today?",
+              "displayName": "Any challenge faced today?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Support needed from Saksham  (if any)?",
+              "displayName": "Support needed from Saksham  (if any)?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Number of Students Present Today in your Library Session (Put 0 if not conducted)",
+              "displayName": "Number of Students Present Today in your Library Session (Put 0 if not conducted)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "How much time did the Library class take? ",
+              "displayName": "How much time did the Library class take? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Which activity was conducted in Library ?",
+              "displayName": "Which activity was conducted in Library ?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What was the Book Name you conducted storytelling? ",
+              "displayName": "What was the Book Name you conducted storytelling? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What subtopic was taught today?",
+              "displayName": "What subtopic was taught today?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Add Photograph",
+              "displayName": "Add Photograph",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What topic or subtopic are you planning to teach tomorrow?",
+              "displayName": "What topic or subtopic are you planning to teach tomorrow?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Library Session was conducted with which class today? Mention the reason properly in the 4th option if the class was not conducted.",
+              "displayName": "Library Session was conducted with which class today? Mention the reason properly in the 4th option if the class was not conducted.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What Was Taught / Discussed Today in Library Session?  ",
+              "displayName": "What Was Taught / Discussed Today in Library Session?  ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Did children understand the main idea of the story? ",
+              "displayName": "Did children understand the main idea of the story? ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "  Key Discussion Points Covered in Library Session",
+              "displayName": "  Key Discussion Points Covered in Library Session",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "  Were children able to retell the story in their own words?  ",
+              "displayName": "  Were children able to retell the story in their own words?  ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "  Did children read independently today?  ",
+              "displayName": "  Did children read independently today?  ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date ",
+              "displayName": "Date ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email address",
+              "displayName": "Email address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Which activity was conducted?",
+              "displayName": "Which activity was conducted?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of K column",
+              "displayName": "Translation of K column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of R Column",
+              "displayName": "Translation of R Column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of AF column",
+              "displayName": "Translation of AF column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of AB Column",
+              "displayName": "Translation of AB Column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of AG column",
+              "displayName": "Translation of AG column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of AL column",
+              "displayName": "Translation of AL column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Translation of AN column",
+              "displayName": "Translation of AN column",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "n8n Translation of K",
+              "displayName": "n8n Translation of K",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of R",
+              "displayName": "n8n Translation of R",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of AF",
+              "displayName": "n8n Translation of AF",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of AB",
+              "displayName": "n8n Translation of AB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of AG",
+              "displayName": "n8n Translation of AG",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of AL",
+              "displayName": "n8n Translation of AL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n Translation of AN",
+              "displayName": "n8n Translation of AN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "n8n_row_id",
+              "displayName": "n8n_row_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        48
+      ],
+      "id": "825a78b0-70a2-4111-82fe-2795d0b74150",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HNEqiz9nIUlf84Ys",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const allItems = $input.all();\n\n// Keep only rows that actually have an ID\nconst validRows = allItems.filter(item => item.json.n8n_row_id);\n\nif (validRows.length === 0) {\n  throw new Error(\"No rows with n8n_row_id found\");\n}\n\n// Get the last filled row\nconst lastValid = validRows[validRows.length - 1];\n\nreturn [lastValid];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        -240
+      ],
+      "id": "ae1c2de4-509b-4082-8b9d-bdb60b0be83e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        128,
+        -240
+      ],
+      "id": "550608c4-a190-4d0e-b918-467b03e1170a",
+      "name": "Wait",
+      "webhookId": "8c0941b5-0618-45fc-b6de-c67fdd4c7ca3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.content.parts[0].text;\nconst parsed = JSON.parse(raw);\n\n// Preserve n8n_row_id\nparsed.n8n_row_id = $json.n8n_row_id;\n\nreturn [parsed];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        -256
+      ],
+      "id": "4667d62b-03aa-4a73-8c5e-5f0a9d4e5f04",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "276eb39d-431e-43d9-8eb8-d8ce7d1082cb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "123920cf5aa80194b00fbefb8821f137bd3c7f35cbd6bae327448822f606bb52"
+  },
+  "id": "_9ipw8lpGUZDE5rkg-OWG",
+  "tags": []
+}

@@ -1,0 +1,357 @@
+{
+  "name": "Email responde",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=I want you to draught an email reply in a very professional way.\n\nI want you to reply on this email: {{ $json.text }}\n\nI want you to draught the reply and give me only the body. I don't want you to give me any subject line or anything just give me the body text in proper HTML formate but avoid ```html ``` in output.\nMy name is Jeel Patel.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        592,
+        128
+      ],
+      "id": "c47175ea-248f-4d62-9964-49ab0dea131c",
+      "name": "AI Agent",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        128
+      ],
+      "id": "27a2e7ac-76e8-4ce2-824d-00ba53670920",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.threadId }}",
+        "simple": false,
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        128
+      ],
+      "id": "641959e8-bc17-45ee-a95d-dcbef8f50eaa",
+      "name": "Get a message",
+      "webhookId": "3434c70b-fc19-46d6-917e-7a6c3a8c8fa3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0BlgMHT6F0MGWnDU",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "includeSpamTrash": false,
+          "labelIds": [
+            "INBOX"
+          ],
+          "readStatus": "unread"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        128
+      ],
+      "id": "50423fcf-e008-421f-8e38-541ef5516d5d",
+      "name": "All unread mails",
+      "webhookId": "1cd7ac6d-6fd7-4701-8a4d-db11bbee9d6f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0BlgMHT6F0MGWnDU",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        608,
+        352
+      ],
+      "id": "e5946e1c-3384-4904-b53f-a1fb225016a8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CPZejSVCvwQQ1tYE",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get a message').item.json.from.value[0].address }}",
+        "subject": "=reply of {{ $('Get a message').item.json.subject }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        944,
+        128
+      ],
+      "id": "9efd0ade-eb77-4ec0-afac-e6f9db3d452c",
+      "name": "Send a message",
+      "webhookId": "9059ddb7-d30c-443d-8929-fe03c278c26d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0BlgMHT6F0MGWnDU",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ",
+          "mode": "list",
+          "cachedResultName": "Email Respond",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email ID": "={{ $('Get a message').item.json.from.value[0].address }}",
+            "Name": "={{ $('Get a message').item.json.from.value[0].name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        352
+      ],
+      "id": "aebff8cd-e440-4503-841f-233cbc5cfe1f",
+      "name": "Email Received Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KawYpskLSEKIGL9O",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ",
+          "mode": "list",
+          "cachedResultName": "Email Respond",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1830386962,
+          "mode": "list",
+          "cachedResultName": "Reply sent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16ZX1fXgUrPF-uTvuz8VIqjlo_sMxegUMPrl9YcmKmtQ/edit#gid=1830386962"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Get a message').item.json.from.value[0].name }}",
+            "Email ID": "={{ $('Get a message').item.json.from.value[0].address }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        128
+      ],
+      "id": "0d294f7b-5bab-4c0e-923c-f55ad2222fb4",
+      "name": "Respond successfully",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KawYpskLSEKIGL9O",
+          "name": "Google Sheets account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "All unread mails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All unread mails": {
+      "main": [
+        [
+          {
+            "node": "Get a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Received Data": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond successfully",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "70e030df-7a68-45ae-b29d-f24b25ac1d28",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9df58540c97bdcca966b5b1f44a0109dc1791b8ed253355ee2a4cfecfac03cb8"
+  },
+  "id": "WjsoL1HArSZSR4GR",
+  "tags": []
+}
